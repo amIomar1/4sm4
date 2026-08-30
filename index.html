@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Asma! 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        /* إعدادات الخلفية */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fff0f5; 
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* حاوية الأوراق المتساقطة */
+        #leaves-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .leaf {
+            position: absolute;
+            top: -10vh;
+            font-size: 1.5em;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* تصميم البطاقة الأساسي */
+        .card {
+            background-color: #ffffff;
+            padding: 45px 35px;
+            border-radius: 20px;
+            border: 1px solid #ffe4e1;
+            box-shadow: 0 10px 30px rgba(209, 107, 138, 0.15);
+            text-align: center;
+            max-width: 420px;
+            width: 85%;
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            animation: cardAppear 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        h1 {
+            color: #d16b8a;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8em;
+            margin-bottom: 5px;
+            margin-top: 0;
+            animation: softPulse 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes softPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.03); }
+        }
+
+        .subtitle {
+            color: #9e7a84;
+            font-size: 1.05em;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1s ease-in 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        #message-container {
+            font-size: 1.1em;
+            color: #4a363b;
+            line-height: 1.6;
+            min-height: 100px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background-color: #ffb6c1;
+            color: #ffffff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.05em;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(255, 182, 193, 0.5);
+            animation: btnPulse 2s infinite ease-in-out;
+            position: relative;
+            z-index: 15;
+        }
+
+        @keyframes btnPulse {
+            0% { transform: scale(1); box-shadow: 0 4px 12px rgba(255, 182, 193, 0.5); }
+            50% { transform: scale(1.04); box-shadow: 0 6px 18px rgba(255, 182, 193, 0.7); }
+            100% { transform: scale(1); box-shadow: 0 4px 12px rgba(255, 182, 193, 0.5); }
+        }
+
+        .btn:hover {
+            background-color: #ff9eaa;
+            transform: translateY(-3px) scale(1.05) !important;
+            animation: none;
+        }
+
+        .download-btn {
+            display: none;
+            margin-top: 15px;
+            background: #ffffff;
+            color: #d16b8a;
+            border: 1.5px solid #ffb6c1;
+            padding: 8px 20px;
+            font-size: 0.95em;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            position: relative;
+            z-index: 15;
+        }
+
+        @keyframes popUp {
+            0% { opacity: 0; transform: scale(0.6); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .download-btn:hover {
+            background: #fff0f5;
+            transform: translateY(-2px);
+        }
+
+        /* --- إعدادات التجاوب مع شاشات الجوال --- */
+        @media (max-width: 480px) {
+            .card {
+                padding: 35px 20px; /* تقليل المسافات الداخلية للشاشات الصغيرة */
+                width: 90%;
+            }
+            h1 {
+                font-size: 2.3em; /* تصغير حجم العنوان ليناسب الجوال */
+            }
+            .subtitle {
+                font-size: 0.95em;
+                margin-bottom: 25px;
+            }
+            #message-container {
+                font-size: 1em; /* تصغير نص الرسالة قليلاً */
+                min-height: 110px;
+            }
+            .btn {
+                padding: 10px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="leaves-container"></div>
+
+    <div class="card" id="cardToCapture">
+        <h1>Happy Birthday, Asma! 🌸</h1>
+        <div class="subtitle">To a wonderful classmate</div>
+        
+        <div id="message-container"></div>
+        
+        <button class="btn" id="revealBtn">Open your message ✨</button>
+        <br>
+        <button class="download-btn" id="downloadBtn" onclick="downloadCard()">📸 Save Card</button>
+    </div>
+
+    <script>
+        function createLeaves() {
+            const container = document.getElementById('leaves-container');
+            const leafSymbols = ['🍃', '🌸', '🌿', '🍂', '✨'];
+            
+            setInterval(() => {
+                const leaf = document.createElement('div');
+                leaf.classList.add('leaf');
+                leaf.innerText = leafSymbols[Math.floor(Math.random() * leafSymbols.length)];
+                leaf.style.left = Math.random() * 100 + 'vw';
+                
+                const duration = Math.random() * 5 + 5;
+                leaf.style.animationDuration = duration + 's';
+                leaf.style.fontSize = (Math.random() * 1 + 1) + 'em';
+                
+                container.appendChild(leaf);
+                
+                setTimeout(() => {
+                    leaf.remove();
+                }, duration * 1000);
+            }, 400);
+        }
+
+        createLeaves();
+
+        const messageText = "Happy Birthday! Wishing you another year filled with great achievements and a new step toward reaching your big dreams. Best wishes, Abdellah. ✨";
+        const messageContainer = document.getElementById('message-container');
+        let i = 0;
+
+        function typeWriter() {
+            if (i < messageText.length) {
+                messageContainer.innerHTML += messageText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 35);
+            } else {
+                const downloadBtn = document.getElementById('downloadBtn');
+                downloadBtn.style.display = 'inline-block';
+            }
+        }
+
+        function launchPinkFireworks() {
+            const duration = 2.5 * 1000;
+            const animationEnd = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ffb6c1', '#ffc0cb', '#ffffff', '#d16b8a']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ffb6c1', '#ffc0cb', '#ffffff', '#d16b8a']
+                });
+
+                if (Date.now() < animationEnd) {
+                    requestAnimationFrame(frame);
+                }
+            })();
+        }
+
+        document.getElementById('revealBtn').addEventListener('click', function() {
+            this.style.display = 'none';
+            launchPinkFireworks();
+            typeWriter();
+        });
+
+        // دالة حفظ البطاقة كصورة بصيغة JPEG لمنع الشفافية
+        function downloadCard() {
+            const card = document.getElementById('cardToCapture');
+            const downloadBtn = document.getElementById('downloadBtn');
+            
+            downloadBtn.style.display = 'none';
+
+            html2canvas(card, {
+                backgroundColor: '#ffffff', // ضمان لون الخلفية
+                scale: 3,
+                borderRadius: 20
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Happy_Birthday_Asma.jpg'; // تغيير الامتداد إلى JPG
+                link.href = canvas.toDataURL('image/jpeg', 1.0); // استخدام صيغة JPEG لمنع الشفافية
+                link.click();
+                downloadBtn.style.display = 'inline-block';
+            });
+        }
+    </script>
+</body>
+</html>
